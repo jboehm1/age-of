@@ -1,0 +1,31 @@
+# Visual production and UX
+Target: detailed medieval RTS readability, isometric-style view, realistic material textures, distinct silhouettes and age-dependent architecture. Do not copy AoE II exact sprites, UI ornament, music, icons, logos or campaigns. Use visual reference privately and create original expression. 0 A.D. is 3D; use constrained orthographic or long-lens camera, fixed azimuth/elevation (start 45°/35° and tune), restrained zoom, shadows/contact AO, terrain blending, muted grass/dirt/stone and recognizable team colors. If OpenRA fallback, render original 3D assets to 2D sprites.
+
+## Reuse pipeline
+- Existing 0 A.D. art/actors, animation rigs, terrain and props (CC BY-SA per project, inspect each asset); Millennium A.D. medieval sets, audit provenance/compatibility.
+- https://www.blender.org/ : model/rig/material/LOD edits, batch render with Python. Use existing rig and animation retargeting, not frame-by-frame drawing.
+- https://polyhaven.com/ and https://ambientcg.com/ : CC0 materials/HDRIs, verify asset pages.
+- https://opengameart.org/ : per-item license, medieval sprites/terrain/icons/audio; reject unclear uploads.
+- https://kenney.nl/assets : mostly CC0 packs, useful for prototypes/icons, not automatically matching realistic art.
+- https://quaternius.com/ : candidate free 3D rigs/medieval packs; audit specific license and style.
+- https://www.mixamo.com/ : animation candidate, check Adobe terms; no raw redistribution unless authorized; not default for GPL/CC BY-SA project.
+- https://www.freesound.org/ : per-item audio license; prefer CC0, document attribution.
+- https://www.mapeditor.org/ : Tiled for 2D fallback; inherit Atlas map editor if Pyrogenesis.
+- https://www.texturepacker.com/ or open source atlas tooling: pack only licensed sprites; Blender batch render + Python/Pillow for 8 directions, idle/walk/attack/work/death, pivots, shadows, team mask, atlas metadata. 3D path avoids directional sprite generation altogether.
+- AI concept/texture generation optional, check usage terms and provenance; do not mistake concept art for actual game screenshot.
+
+Asset manifest mandatory: path, source URL, author, license/SPDX where possible, version/hash, modifications, attribution, redistribution permitted, dependency. Keep raw/source assets outside git if huge or proprietary. Git LFS/release bundles for licensed large assets. No original Microsoft resources in repo. Prefer coherent medieval sets over random packs.
+
+## UX storyboard
+S01 main menu: Play single player, Multiplayer, Scenario editor, Options, Quit; clear version and mod ID.
+S02 lobby: slots/teams/colors/civ/map/speed/pop/AI; ready status and connection; settings summary.
+S03 loading: seed, players, tips, loading/error states.
+S04 Dark: top compact resources/pop/time/age; minimap bottom; selection details/command grid; village and scout; clear fog.
+S05 Feudal: architecture change, farms, barracks/range/stable, tech queues, skirmish; HP/team color clear.
+S06 Castle: walls/gates/castle, siege, cavalry, monks, multi-TC, formations and projectiles.
+S07 Imperial: large armies, naval sample, wonder, layered battle; readable at normal zoom.
+S08 victory/defeat: statistics, timeline, replay, rematch. Separate spectator/reconnect/options screens.
+HUD original layout/art while preserving functional access. 16:9 and 16:10, 1280x720 minimum, 1920x1080 baseline, Retina scale, keyboard remap, colorblind palette, sound sliders, UI scale.
+
+## Evidence gate
+Capture from running game, not generated concept art: S01/S02/S04/S05/S06/S07/S08 at 1920x1080, normal zoom and one close-up; additionally 2-client multiplayer screenshot with visible distinct players, debug overlays off, save exact engine/mod commit, OS, map seed, settings, FPS and capture command. Store licensed own-game captures in docs/screenshots/ with metadata or release assets. Compare privately with original reference same camera composition: terrain, density, scale, silhouettes, animation, lighting, HUD readability. Record shortcomings. A polished mockup cannot satisfy gate.
