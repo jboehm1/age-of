@@ -48,6 +48,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.variant == 'medieval' && 'ironwood-r28-medieval-playtest' || 'ironwood-r28-playtest' }}
-          path: evidence/ironwood-r28-playtest.zip
+          path: |
+            evidence/ironwood-r28-playtest.zip
+            evidence/ironwood.pyromod
           if-no-files-found: error
           retention-days: 30
