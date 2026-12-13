@@ -39,12 +39,22 @@ def inspect(text):
         eligible = samples if key == "wood" else [
             r for r in samples if other_start and r["time"] > other_start["time"]
         ]
-        load = next(({"time": r["time"], **load} for r in eligible
-                     for load in r.get("carrying", [])
-                     if load["type"] == key and 0 < load["amount"] <= load["max"] == 10), None)
-        deposit = next(({"time": r["time"], "stock": r[key]} for r in eligible
-                        if key in stocks and key in r and r[key] > stocks[key] and
-                        load and r["time"] > load["time"]), None)
+        load = None
+        deposit = None
+        previous_stock = stocks.get(key)
+        for row in eligible:
+            stock = row.get(key)
+            if stock is None or previous_stock is None:
+                continue
+            if load and stock > previous_stock and row["time"] > load["time"]:
+                deposit = {"time": row["time"], "stock": stock}
+                break
+            if not load:
+                load = next(({"time": row["time"], **carrying}
+                             for carrying in row.get("carrying", [])
+                             if carrying["type"] == key and
+                             0 < carrying["amount"] <= carrying["max"] == 10), None)
+            previous_stock = stock
         result["resources"][key] = {"start_stock": stocks.get(key), "carried": load, "deposited": deposit}
     result["four_resource_gate"] = result["runtime_gate"] and all(
         e["deposited"] for e in result["resources"].values())

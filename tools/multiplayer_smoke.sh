@@ -18,13 +18,15 @@ if (public / "public.zip").is_file():
         original = z.read(rel)
 else:
     original = (public / rel).read_bytes()
-driver = Path("/src/tools/ci_session.js").read_bytes()
+drivers = {name: Path("/src/tools", name).read_bytes()
+           for name in ("ci_session.js", "ci_construction.js")}
+driver = b"\n".join(drivers.values())
 dest = mod / rel
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(original + b"\n" + driver + b"\n")
 Path("/evidence/ci-instrumentation.json").write_text(json.dumps({
     "test_only": True, "upstream_session_sha256": hashlib.sha256(original).hexdigest(),
-    "driver_sha256": hashlib.sha256(driver).hexdigest(),
+    "driver_sha256": {name: hashlib.sha256(source).hexdigest() for name, source in drivers.items()},
     "instrumented_session_sha256": hashlib.sha256(dest.read_bytes()).hexdigest()
 }, indent=2))
 PY
@@ -89,10 +91,17 @@ fi
 DISPLAY=:91 import -window root /evidence/host-opening.png
 DISPLAY=:92 import -window root /evidence/guest-opening.png
 # Wait for synchronized replay hashes and all four observed resource deposits.
+check() {
+  local ok=0
+  python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json || ok=1
+  python3 tools/check_runtime.py --full-economy /evidence/host-engine.log > /evidence/runtime.json || ok=1
+  python3 tools/check_construction.py /evidence/guest-engine.log > /evidence/construction.json || ok=1
+  return "$ok"
+}
 for attempt in $(seq 1 240); do
   cp "$h" /evidence/host-replay.txt
   cp "$g" /evidence/guest-replay.txt
-  if python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json 2>/dev/null && python3 tools/check_runtime.py --full-economy /evidence/host-engine.log > /evidence/runtime.json 2>/dev/null; then
+  if check 2>/dev/null; then
     break
   fi
   sleep 2
@@ -101,5 +110,7 @@ DISPLAY=:91 import -window root /evidence/host-after-orders.png
 DISPLAY=:92 import -window root /evidence/guest-after-orders.png
 cp "$h" /evidence/host-replay.txt
 cp "$g" /evidence/guest-replay.txt
-python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt | tee /evidence/playtest.json
-python3 tools/check_runtime.py --full-economy /evidence/host-engine.log | tee /evidence/runtime.json
+result=0
+check || result=$?
+cat /evidence/{playtest,runtime,construction}.json
+exit "$result"

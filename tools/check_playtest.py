@@ -29,8 +29,10 @@ def inspect(host_path, client_path):
     host, ht, hc, hh = read_replay(host_path)
     client, ct, cc, ch = read_replay(client_path)
     def ironwood(header):
-        return any(isinstance(m, dict) and m.get("name") == "ironwood" and
-                   m.get("version") == "0.1.0" for m in header.get("mods", []))
+        versions = [m.get("version") for m in header.get("mods", [])
+                    if isinstance(m, dict) and m.get("name") == "ironwood"]
+        return versions[0] if len(versions) == 1 and versions[0] else None
+
     common_turn = min(ht, ct)
     # A running replay may end in an incomplete turn; compare completed common turns.
     hcommon = [c for c in hc if c[0] < common_turn]
@@ -49,7 +51,8 @@ def inspect(host_path, client_path):
         "same_match": bool(host.get("matchID") and host.get("matchID") == client.get("matchID")),
         "same_seed_and_map": host.get("map") == client.get("map") and
             host.get("settings", {}).get("Seed") == client.get("settings", {}).get("Seed") == 42,
-        "both_mods": ironwood(host) and ironwood(client),
+        "both_mods": bool(ironwood(host) and ironwood(host) == ironwood(client)),
+        "mod_version": ironwood(host),
         "two_named_humans": {"IronwoodHost", "IronwoodGuest"} <= human_names,
         "same_common_commands": hcommon == ccommon,
         "state_hashes_compared": len(host_hashes),
