@@ -1,6 +1,8 @@
 # Engine/reuse survey — 2026-12-13
 Decision is conditional, not a completed benchmark. Prioritize adapting a mature RTS rather than building pathfinding/netcode/art from scratch.
 
+**Decision update:** read [REMAKE_SURVEY.md](REMAKE_SURVEY.md) first. OpenAoK is Spike 0 for a user-owned 1999 CD route; Spike A below is the preferred standalone route. The ranking below refers to standalone release candidates.
+
 ## Ranked candidates and primary sources
 | Candidate | Reusable capabilities | Risk | Decision |
 |---|---|---|---|
