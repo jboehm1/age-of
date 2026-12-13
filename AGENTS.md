@@ -7,3 +7,6 @@ Use small feature branches/PRs. Track requirements G01–G11 and tests T01–T20
 
 ## Required session handoff
 Read root STATUS.md first; follow its active branch/PR rather than assuming main has implementation. Update STATUS.md after every meaningful iteration with actual test commands/results, commit and CI evidence links, exact blockers, next steps, and verified screenshot links if available. Distinguish generator tests from real game execution. Use the real-engine screenshot workflow on the active branch when local engine access is blocked; inspect the artifacts and replay evidence before reporting success. Keep main/branch status reconciled when merging. Never claim gameplay, multiplayer or native platform verification without evidence.
+
+## Owner priorities: lightweight access and classic visuals
+Read docs/DISTRIBUTION.md and the classic simplicity clarification in docs/ART_UX.md. Preserve a simple AoE II-style view/HUD; no flashy cinematic redesign. Treat browser access as a candidate, not an implemented feature; reuse existing ports, measure local cache/disk use, validate real multiplayer. Keep native route working. Do not deploy paid hosting without approval.
