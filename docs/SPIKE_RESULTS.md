@@ -17,3 +17,10 @@ Run generator against a legally installed R28 public folder, record source hashe
 
 ## Licensing
 Upstream 0 A.D. code GPL, art CC BY-SA with exceptions: https://play0ad.com/game-info/project-overview/ . This PR ships original generator code and numerical rules only, not upstream files. Generated overlay contains modified upstream data; keep local until license/attribution obligations and owner project license are resolved. No proprietary Microsoft assets.
+
+## Cloud execution — 2026-12-13
+First real-engine attempt: [run 49108935303](https://github.com/jboehm1/age-of/actions/runs/49108935303), commit 42c218e4bf044a5b1535623605e2585bebf5d7d7. The actual Debian packages 0ad 0.28.0-3~bpo13+1 and 0ad-data 0.28.0-1~bpo13+1 installed successfully. Mesa llvmpipe OpenGL 4.6 was available in Xvfb. The generator processed real public data and wrote all four expected files, including gaul/support_civilian.xml, with recorded hashes. This proves generator input compatibility with installed R28, not engine schema/gameplay compatibility.
+
+Failure: engine.log says "bash: line 4: 0ad: command not found". Debian installs /usr/games/0ad, outside this runner's PATH. Fixed with explicit path in commit ad1464610b1507b86a9cc2bd4e3fef449fe97ecd. [Corrected run 49109211603](https://github.com/jboehm1/age-of/actions/runs/49109211603) is in progress at this snapshot. No screenshot was produced in run 1. [Diagnostic artifact](https://github.com/jboehm1/age-of/actions/runs/49108935303/artifacts/16673694768).
+
+Added tools/check_evidence.py to check artifact ZIP structure, generator manifest, valid PNG chunk CRCs, replay advancement and presence of Ironwood in replay header (format to be confirmed in real R28 output); 3 new local tests passed. It rejected run 1 as expected. Run python tools/check_evidence.py <artifact.zip>; exit 0 only for structural gate, never substitutes human visual review. Six original generator tests passed on GitHub Ubuntu, Windows and macOS: [run 49104543457](https://github.com/jboehm1/age-of/actions/runs/49104543457). Actual Mac/Windows engine gameplay still untested.
