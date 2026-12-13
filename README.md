@@ -5,6 +5,9 @@ Original medieval RTS inspired by classic Age of Empires II gameplay; Windows/ma
 ## Current work
 [STATUS.md](STATUS.md) — current evidence, active branch, blockers and next actions. [Draft PR #1](https://github.com/jboehm1/age-of/pull/1) contains the implementation and real-engine screenshot workflow.
 
+## Developer quick start
+Read [ENVIRONMENT.md](docs/ENVIRONMENT.md) for the actual engine runtime, Docker commands, CI, artifact retrieval and handoff. See [STATUS.md](STATUS.md) for the latest verified state.
+
 ## Read in order
 1. [Gameplay specification](docs/GAMEPLAY.md) — normative rules and acceptance targets.
 2. [Engine and reuse research](docs/ENGINE_DECISION.md) — conditional engine selection: OpenAoK or 0 A.D.; OpenRA/Godot fallback.
