@@ -4,11 +4,12 @@ Original medieval RTS inspired by classic Age of Empires II gameplay; Windows/ma
 
 ## Read in order
 1. [Gameplay specification](docs/GAMEPLAY.md) — normative rules and acceptance targets.
-2. [Engine and reuse research](docs/ENGINE_DECISION.md) — first validate a 0 A.D. medieval mod; Godot fallback.
+2. [Engine and reuse research](docs/ENGINE_DECISION.md) — conditional engine selection: OpenAoK or 0 A.D.; OpenRA/Godot fallback.
 3. [Reference data and calibration](docs/REFERENCE_DATA.md) — reproduce measurable mechanics without copying proprietary assets.
 4. [Art and UX](docs/ART_UX.md) — production pipeline and actual screenshots required.
 5. [Implementation roadmap and test gates](docs/ROADMAP.md).
-6. [Agent instructions](AGENTS.md) — handoff for a coding agent.
+6. [Direct remake survey and updated engine priority](docs/REMAKE_SURVEY.md).
+7. [Agent instructions](AGENTS.md) — handoff for a coding agent.
 
 Baseline: Age of Empires II: Definitive Edition standard Random Map, generic civilization, pinned build still to be selected; the 1999 release is historical reference only. Classic mode 1.7x and Enhanced mode 2.0x (17.65% faster), pending baseline measurement. No original Microsoft assets or data dumps in this public repo. Existing experimental browser alphas are not the chosen production engine.
 
