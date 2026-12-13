@@ -6,6 +6,28 @@ root="$HOME/ironwood-playtest"
 public=/usr/share/games/0ad/mods/public
 mkdir -p "$root/host/data/0ad/mods" "$root/guest/data/0ad/mods"
 python3 tools/build_mod.py --public "$public" --output "$root/host/data/0ad/mods/ironwood"
+# Append a CI-only driver to the installed upstream session script, without
+# shipping any upstream source or instrumenting the normal user mod.
+python3 - "$public" "$root/host/data/0ad/mods/ironwood" <<'PY'
+import hashlib, json, sys, zipfile
+from pathlib import Path
+public, mod = map(Path, sys.argv[1:])
+rel = "gui/session/session.js"
+if (public / "public.zip").is_file():
+    with zipfile.ZipFile(public / "public.zip") as z:
+        original = z.read(rel)
+else:
+    original = (public / rel).read_bytes()
+driver = Path("/src/tools/ci_session.js").read_bytes()
+dest = mod / rel
+dest.parent.mkdir(parents=True, exist_ok=True)
+dest.write_bytes(original + b"\n" + driver + b"\n")
+Path("/evidence/ci-instrumentation.json").write_text(json.dumps({
+    "test_only": True, "upstream_session_sha256": hashlib.sha256(original).hexdigest(),
+    "driver_sha256": hashlib.sha256(driver).hexdigest(),
+    "instrumented_session_sha256": hashlib.sha256(dest.read_bytes()).hexdigest()
+}, indent=2))
+PY
 cp -a "$root/host/data/0ad/mods/ironwood" "$root/guest/data/0ad/mods/"
 cp "$root/host/data/0ad/mods/ironwood/ironwood-build.json" /evidence/
 export SDL_AUDIODRIVER=dummy LIBGL_ALWAYS_SOFTWARE=1
@@ -62,26 +84,15 @@ if [ "$ready" != 1 ]; then
   DISPLAY=:92 import -window root /evidence/guest-diagnostic.png || true
   exit 1
 fi
-# Fixed seed/resolution/camera from the earlier verified opening. If the seed
-# renders differently, replay assertions fail rather than crediting a click.
+# The CI-only driver issues ordinary network commands independent of screen
+# coordinates; the raw frames still come from the real running renderer.
 DISPLAY=:91 import -window root /evidence/host-opening.png
 DISPLAY=:92 import -window root /evidence/guest-opening.png
-DISPLAY=:91 xdotool mousemove 461 401 click 1
-sleep 2
-DISPLAY=:91 import -window root /evidence/host-worker-selected.png
-DISPLAY=:91 xdotool mousemove 960 276 click 3
-sleep 3
-DISPLAY=:91 xdotool mousemove 640 330 click 1
-sleep 2
-DISPLAY=:91 import -window root /evidence/host-centre-selected.png
-DISPLAY=:91 xdotool key z
-sleep 3
-DISPLAY=:91 import -window root /evidence/host-training.png
 # Wait for 130 completed turns after the order, bounded to avoid a stuck job.
 for attempt in $(seq 1 100); do
   cp "$h" /evidence/host-replay.txt
   cp "$g" /evidence/guest-replay.txt
-  if python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json 2>/dev/null; then
+  if python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json 2>/dev/null && grep -q '"workers":4' /evidence/host-engine.log; then
     break
   fi
   sleep 2
@@ -91,3 +102,4 @@ DISPLAY=:92 import -window root /evidence/guest-after-orders.png
 cp "$h" /evidence/host-replay.txt
 cp "$g" /evidence/guest-replay.txt
 python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt | tee /evidence/playtest.json
+python3 tools/check_runtime.py /evidence/host-engine.log | tee /evidence/runtime.json
