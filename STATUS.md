@@ -12,7 +12,7 @@ Active implementation: [feat/pyrogenesis-first-slice](https://github.com/jboehm1
 | Six synthetic generator tests | Passed local and GitHub Linux/Windows/macOS | [CI run 49104543457](https://github.com/jboehm1/age-of/actions/runs/49104543457) |
 | Actual 0 A.D. installation + mod generation | PASS against real R28 package | [run 49108935303](https://github.com/jboehm1/age-of/actions/runs/49108935303) |
 | Actual engine + screenshot execution | PASS: mod loaded, seeded match advanced to turn 269, three raw frames inspected | [run 49109211603](https://github.com/jboehm1/age-of/actions/runs/49109211603) |
-| Three additional evidence-check tests | PASS locally; CI pending at this snapshot | tools/check_evidence.py, tests/test_evidence.py |
+| Three additional evidence-check tests (9 Python tests total) | PASS locally and cross-platform CI | [CI run 49109333211](https://github.com/jboehm1/age-of/actions/runs/49109333211) |
 | Native gameplay Mac/Windows | NOT RUN | no evidence |
 | Online multiplayer | NOT RUN | no evidence |
 | Medieval art, four ages, full economy/combat | NOT IMPLEMENTED in selected engine | M1 onward |
