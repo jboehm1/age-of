@@ -1,13 +1,12 @@
 """Install the experimental Ironwood overlay and launch a locally installed R28."""
 import argparse
-import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 
-from build_mod import ROOT, build
+from build_mod import build, load_rules
 
 
 def default_mods_dir(platform=None, home=None):
@@ -82,7 +81,7 @@ def main():
             if not args.engine or not args.engine.is_file():
                 raise ValueError("Provide the installed executable with --engine, or use --install-only")
             command = launch_args(args.engine.resolve(), args.mode, args.name, args.address, args.seed)
-        rules = json.loads((ROOT / "rules/first_slice.json").read_bytes())
+        rules = load_rules()
         target = install_overlay(args.public, args.mods_dir, rules)
         print(f"Installed/verified: {target}", flush=True)
         if args.install_only:

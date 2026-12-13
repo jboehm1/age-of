@@ -16,6 +16,18 @@ Target: detailed medieval RTS readability, isometric-style view, realistic mater
 
 Asset manifest mandatory: path, source URL, author, license/SPDX where possible, version/hash, modifications, attribution, redistribution permitted, dependency. Keep raw/source assets outside git if huge or proprietary. Git LFS/release bundles for licensed large assets. No original Microsoft resources in repo. Prefer coherent medieval sets over random packs.
 
+## Medieval building preview
+
+Ironwood can build an optional preview with the Millennium A.D. Carolingian civic centre and storehouse and Anglo-Saxon houses. Their actors, meshes and textures come from Millennium A.D. v0.28.5 at commit `91636b405ee8d0088ec3a34fba6074dbd5c9d0f3`. The 22 pinned source files total 15.7 MB. The generated overlay includes the upstream CC BY-SA 3.0 notice, credits and SHA-256 manifest. The model, texture and actor files retain their upstream bytes and use materials and props already supplied by 0 A.D. R28. [Source art license](https://github.com/0ADMods/millenniumad/blob/91636b405ee8d0088ec3a34fba6074dbd5c9d0f3/art/license.txt)
+
+```bash
+python3 tools/medieval_art.py /tmp/ironwood-medieval-art
+python3 tools/build_mod.py --public /usr/share/games/0ad/mods/public \
+  --medieval-art /tmp/ironwood-medieval-art --output build/medieval/ironwood
+```
+
+The engine screenshot workflow builds baseline and medieval packages in separate jobs. The medieval variant appends `.1` to its mod version. Use the same package on all multiplayer clients. Check building boundaries, team colour, readability and destruction effects in game before expanding the asset set. Units, terrain and the HUD still use the base presentation.
+
 ## UX storyboard
 S01 main menu: Play single player, Multiplayer, Scenario editor, Options, Quit; clear version and mod ID.
 S02 lobby: slots/teams/colors/civ/map/speed/pop/AI; ready status and connection; settings summary.

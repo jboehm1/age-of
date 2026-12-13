@@ -1,0 +1,36 @@
+{
+  "attribution": "The Council of Modders, Fallen Empire Studio, Scion Development",
+  "commit": "91636b405ee8d0088ec3a34fba6074dbd5c9d0f3",
+  "files": {
+    "art/actors/structures/anglo/house.xml": "7977bccc450e834e4dc2905d067ecfa3b5c71d0d5c64f181288cdf5e490df4e7",
+    "art/actors/structures/carolingian/civil_centre.xml": "1c2c9de88214a34712a1a7979c80c3d38173d1290f316079b187129597c25f97",
+    "art/actors/structures/carolingian/storehouse.xml": "057417c40dd4e2000ec92f94db36d093027d1d4ab32ceebcc0fe6dc3bf2e0cd2",
+    "art/license.txt": "247ea9380781c56e71018bb3714faf557192f0c3ad6a3d7d231c6f20f325d0e4",
+    "art/meshes/structural/anglo_house_01.dae": "938477df764ab454b56449d482ef3d4837b390b9bfd5f5ea1918e7dfeb79a981",
+    "art/meshes/structural/anglo_house_02.dae": "e39f976d8c4eae1ae50728112fc386dfe939ad6366a83b9d4e680fd654e8fb44",
+    "art/meshes/structural/anglo_house_03.dae": "1aa256ea1bfc2f2111b0f5fd247ce345a85fedc2871652584f594418633123e5",
+    "art/meshes/structural/anglo_house_04.dae": "46c9a510f03a776c7c298f41439e0580ec10c86327daa511c892c741ff7c0df4",
+    "art/meshes/structural/caro_civil_centre.dae": "64cc068988773ae4f9f0887f0202968f40df724029bf5fc6728d1554d929acf6",
+    "art/meshes/structural/caro_storehouse.dae": "344e2ce9ffaff5fd3a0cb73942ca9ab91e0fb2203d00c81727eaa2023e981bcb",
+    "art/textures/skins/structural/anglo_struct.png": "1a569394b19ad3b617a7d30489a239b389ea3e2f706531f70df90a7c36a1ee53",
+    "art/textures/skins/structural/anglo_struct_norm.png": "dadb54f5cdbc1700388ef3c5bc61a07d52143062131231cd64ade6b27667da40",
+    "art/textures/skins/structural/anglo_struct_spec.png": "f1725f48f3712eef7d64d28aa6a60a3a68cc9a96abdc264402ccfc762421f3ec",
+    "art/textures/skins/structural/ao/anglo_house_a_ao.png": "39eda26c9fe6662a423de2c40f91efe4454d9cc31dbebe55cad74c0fa678513b",
+    "art/textures/skins/structural/ao/anglo_house_b_ao.png": "00def93d2223464b032425dbe41eb23aff635acca59968338f39fef1ae2c9ded",
+    "art/textures/skins/structural/ao/anglo_house_c_ao.png": "81479a544d1a83df6c4ce654493fdf7324cdc24d5cdec8ff4d2d0c323b5ff8b7",
+    "art/textures/skins/structural/ao/anglo_house_d_ao.png": "58b1c59292c15095493201a6cdaa370f2941405629e2719e1d4d37db060703f6",
+    "art/textures/skins/structural/ao/caro_civ_center_ao.png": "2a388f6aeec71255576122c7e6506bd024e4ef7de017de19e8b7fb417dbbb29e",
+    "art/textures/skins/structural/ao/caro_storehouse_ao.png": "d9dcc6d2a242db88d4ed559d5158449b75210a20c31740fad8bab2722c8033bf",
+    "art/textures/skins/structural/caro_struct.png": "514267124bf056a32df72cc5cce3086d2ac7675eabb10379caa7fb8f39b654f1",
+    "art/textures/skins/structural/caro_struct_norm.png": "d9bc3e3a9fc35e3c8165fe36f8dec682980efb418733c30b6b3dd3bd2685a3a7",
+    "art/textures/skins/structural/caro_struct_spec.png": "88320a1684249194d83c8edcd31c1ebd9e79cb2a9d7ed46801b0b8c050767c4d"
+  },
+  "license": "CC-BY-SA-3.0",
+  "source": "https://github.com/0ADMods/millenniumad",
+  "structures": {
+    "civil_centre": "structures/carolingian/civil_centre.xml",
+    "house": "structures/anglo/house.xml",
+    "storehouse": "structures/carolingian/storehouse.xml"
+  },
+  "tag": "v0.28.5"
+}

@@ -7,35 +7,47 @@ on:
       - '.github/workflows/engine-screenshot.yml'
       - 'tools/capture_match.sh'
       - 'tools/package_mod.py'
+      - 'tools/medieval_art.py'
       - 'tools/engine_smoke.sh'
       - 'tools/build_mod.py'
-      - 'rules/first_slice.json'
+      - 'rules/*.json'
 permissions:
   contents: read
 jobs:
   capture:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [baseline, medieval]
     steps:
       - uses: actions/checkout@v4
+      - name: Fetch pinned medieval building assets
+        if: matrix.variant == 'medieval'
+        run: python3 tools/medieval_art.py "$RUNNER_TEMP/medieval-art"
       - name: Run actual 0 A.D. 0.28.0 with virtual display
         run: |
           set -o pipefail
           mkdir -p evidence
           printf '%s\n' "$GITHUB_SHA" > evidence/git-commit.txt
-          docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" debian:13 bash /src/tools/engine_smoke.sh 2>&1 | tee evidence/provision.log
+          art_args=()
+          if [[ ${{ matrix.variant }} == medieval ]]; then
+            art_args=(-v "$RUNNER_TEMP/medieval-art:/medieval-art:ro" -e IRONWOOD_MEDIEVAL_ART=/medieval-art)
+          fi
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" "${art_args[@]}" debian:13 bash /src/tools/engine_smoke.sh 2>&1 | tee evidence/provision.log
         shell: bash
       - name: Upload screenshots and logs even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: engine-screenshot-evidence
+          name: ${{ matrix.variant == 'medieval' && 'medieval-engine-screenshot-evidence' || 'engine-screenshot-evidence' }}
           path: evidence/
           retention-days: 14
       - name: Upload the tested development overlay
         uses: actions/upload-artifact@v4
         with:
-          name: ironwood-r28-playtest
+          name: ${{ matrix.variant == 'medieval' && 'ironwood-r28-medieval-playtest' || 'ironwood-r28-playtest' }}
           path: evidence/ironwood-r28-playtest.zip
           if-no-files-found: error
           retention-days: 30

@@ -7,6 +7,17 @@ import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
 
+if __package__:
+    from .match_settings import generate_match_settings
+    from .medieval_art import add_medieval_art
+    from .military import generate_military
+    from .progression import add_progression
+else:
+    from match_settings import generate_match_settings
+    from medieval_art import add_medieval_art
+    from military import generate_military
+    from progression import add_progression
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -14,7 +25,14 @@ def canonical_json(value):
     return (json.dumps(value, indent=2, sort_keys=True) + "\n").encode()
 
 
-def build(public, output, rules):
+def load_rules():
+    opening = json.loads((ROOT / "rules/first_slice.json").read_bytes())
+    opening["progression"] = json.loads((ROOT / "rules/progression.json").read_bytes())
+    opening["military"] = json.loads((ROOT / "rules/military.json").read_bytes())
+    return opening
+
+
+def build(public, output, rules, medieval_art=None):
     public, output = Path(public), Path(output)
     if output.exists():
         raise ValueError(f"Output already exists: {output}")
@@ -80,8 +98,15 @@ def build(public, output, rules):
         files = {
             civ_path: canonical_json(roster),
             worker_path: ET.tostring(tree, encoding="utf-8", xml_declaration=True) + b"\n",
-            "mod.json": canonical_json({"name": "ironwood", "version": rules["mod_version"], "label": "Ironwood Realms - experimental slice", "description": "Provisional Gaul worker and opening balance; not a full conversion.", "dependencies": ["0ad=0.28.0"]}),
+            "mod.json": canonical_json({"name": "ironwood", "version": rules["mod_version"], "label": "Ironwood Realms - experimental slice", "description": "Original four-age settlement progression and provisional Gaul balance.", "dependencies": ["0ad=0.28.0"]}),
         }
+        if progression := rules.get("progression"):
+            add_progression(progression, civ, read, canonical_json, files)
+            files.update(generate_match_settings(read))
+        if military := rules.get("military"):
+            files.update(generate_military(read, files, civ, military))
+        if medieval_art is not None:
+            add_medieval_art(medieval_art, read, files)
         files["ironwood-build.json"] = canonical_json({"rules_sha256": hashlib.sha256(canonical_json(rules)).hexdigest(), "source_sha256": original, "output_sha256": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}})
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -105,9 +130,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--public", required=True, type=Path, help="Installed 0 A.D. public mod directory containing mod.json and public.zip or unpacked files")
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "ironwood")
+    parser.add_argument("--medieval-art", type=Path, help="Verified Millennium A.D. preview assets")
     args = parser.parse_args()
     try:
-        for name in build(args.public, args.output, json.loads((ROOT / "rules/first_slice.json").read_bytes())):
+        for name in build(args.public, args.output, load_rules(), args.medieval_art):
             print(name)
     except (OSError, ValueError, KeyError, ET.ParseError, zipfile.BadZipFile) as exc:
         parser.exit(1, f"Build failed: {exc}\n")

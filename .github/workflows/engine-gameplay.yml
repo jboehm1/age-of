@@ -1,0 +1,49 @@
+name: Real engine gameplay
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/pyrogenesis-first-slice]
+    paths:
+      - '.github/workflows/engine-gameplay.yml'
+      - 'rules/**'
+      - 'tools/build_mod.py'
+      - 'tools/match_settings.py'
+      - 'tools/progression.py'
+      - 'tools/military.py'
+      - 'tools/engine_smoke.sh'
+      - 'tools/run_gameplay.sh'
+      - 'tools/ci_progression.js'
+      - 'tools/check_progression.py'
+      - 'tools/ci_population_cap.js'
+      - 'tools/check_population_cap.py'
+      - 'tools/ci_combat.js'
+      - 'tools/check_combat.py'
+      - 'tools/fixtures/combat/**'
+permissions:
+  contents: read
+jobs:
+  gameplay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [progression, combat]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run real engine and gameplay checks
+        env:
+          IRONWOOD_MODE: ${{ matrix.mode }}
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/git-commit.txt
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" debian:13 bash /src/tools/engine_smoke.sh "$IRONWOOD_MODE" 2>&1 | tee evidence/provision.log
+        shell: bash
+      - name: Upload raw evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-${{ matrix.mode }}-evidence
+          path: evidence/
+          retention-days: 30

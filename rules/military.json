@@ -1,0 +1,126 @@
+{
+  "status": "provisional",
+  "units": {
+    "infantry_swordsman_b": {
+      "name": "Muster Guard",
+      "description": "Affordable early infantry. Best used to protect your workers.",
+      "parent": "template_unit_infantry_melee_swordsman",
+      "actor": "units/gauls/infantry_swordsman_b.xml",
+      "icon": "units/gaul/infantry_swordsman.png",
+      "producer": "barracks",
+      "age": "phase_village",
+      "resources": {"food": 45, "metal": 15},
+      "seconds": 18,
+      "hp": 70,
+      "speed": 9,
+      "armor": {"Hack": 3, "Pierce": 3, "Crush": 12},
+      "attack": {"type": "Melee", "damage": {"Hack": 8}, "range": 3, "windup_ms": 400, "reload_ms": 1000}
+    },
+    "infantry_spearman_b": {
+      "name": "Palisade Spear",
+      "description": "Deals triple damage to cavalry. Vulnerable to ranged infantry.",
+      "producer": "barracks",
+      "age": "phase_village",
+      "resources": {"food": 35, "wood": 25},
+      "seconds": 20,
+      "hp": 74,
+      "speed": 8.6,
+      "armor": {"Hack": 3, "Pierce": 2, "Crush": 12},
+      "attack": {
+        "type": "Melee", "damage": {"Hack": 3, "Pierce": 5}, "range": 4,
+        "windup_ms": 480, "reload_ms": 1150, "counter": {"class": "Cavalry", "multiplier": 3}
+      }
+    },
+    "infantry_javelineer_b": {
+      "name": "Shield Skirmisher",
+      "description": "Short-range infantry with a shield and bonus damage against archers.",
+      "producer": "range",
+      "age": "phase_town",
+      "resources": {"food": 25, "wood": 45},
+      "seconds": 21,
+      "hp": 58,
+      "speed": 10.1,
+      "armor": {"Hack": 1, "Pierce": 8, "Crush": 10},
+      "attack": {
+        "type": "Ranged", "damage": {"Pierce": 7}, "range": 30, "windup_ms": 500, "reload_ms": 1500,
+        "counter": {"class": "Archer", "multiplier": 2.5}
+      }
+    },
+    "infantry_archer_b": {
+      "name": "March Bowman",
+      "description": "Long-range archer. Keep infantry between your archers and enemy cavalry.",
+      "parent": "template_unit_infantry_ranged_archer",
+      "actor": "units/athenians/infantry_archer_b.xml",
+      "icon": "units/mace/infantry_archer.png",
+      "producer": "range",
+      "age": "phase_town",
+      "resources": {"wood": 40, "metal": 40},
+      "seconds": 24,
+      "hp": 48,
+      "speed": 8.8,
+      "armor": {"Hack": 1, "Pierce": 1, "Crush": 10},
+      "attack": {"type": "Ranged", "damage": {"Pierce": 9}, "range": 55, "windup_ms": 700, "reload_ms": 1500}
+    },
+    "cavalry_javelineer_b": {
+      "name": "Wayfarer Scout",
+      "description": "Fast scout with light javelins and a wide field of vision.",
+      "producer": "stable",
+      "age": "phase_town",
+      "resources": {"food": 75},
+      "seconds": 22,
+      "hp": 74,
+      "speed": 18.5,
+      "armor": {"Hack": 2, "Pierce": 2, "Crush": 14},
+      "attack": {"type": "Ranged", "damage": {"Pierce": 5}, "range": 24, "windup_ms": 450, "reload_ms": 1500}
+    },
+    "cavalry_swordsman_b": {
+      "name": "Border Rider",
+      "description": "Fast melee cavalry for raiding and closing on archers. Keep clear of spears.",
+      "producer": "stable",
+      "age": "phase_town",
+      "resources": {"food": 65, "metal": 30},
+      "seconds": 25,
+      "hp": 108,
+      "speed": 16.3,
+      "armor": {"Hack": 3, "Pierce": 5, "Crush": 14},
+      "attack": {"type": "Melee", "damage": {"Hack": 12}, "range": 4, "windup_ms": 400, "reload_ms": 950}
+    },
+    "champion_cavalry": {
+      "name": "March Lancer",
+      "description": "Armoured cavalry for breaking exposed infantry and archers.",
+      "producer": "stable",
+      "age": "phase_city",
+      "resources": {"food": 75, "metal": 70},
+      "seconds": 32,
+      "hp": 154,
+      "speed": 14.5,
+      "armor": {"Hack": 7, "Pierce": 7, "Crush": 15},
+      "attack": {"type": "Melee", "damage": {"Hack": 12, "Pierce": 8}, "range": 4, "windup_ms": 550, "reload_ms": 1200}
+    },
+    "siege_ram": {
+      "name": "Battering Ram",
+      "description": "Assaults fortifications. Resistant to arrows and vulnerable in close quarters.",
+      "producer": "arsenal",
+      "age": "phase_city",
+      "resources": {"wood": 190, "metal": 65},
+      "seconds": 40,
+      "population": 3,
+      "hp": 300,
+      "speed": 5.2,
+      "armor": {"Hack": 3, "Pierce": 32, "Crush": 4},
+      "attack": {"type": "Melee", "damage": {"Crush": 95}, "range": 6.5, "windup_ms": 750, "reload_ms": 1900}
+    },
+    "champion_infantry_swordsman": {
+      "name": "Crown Guard",
+      "description": "Heavy infantry that can hold the line against other swordsmen.",
+      "producer": "barracks",
+      "age": "phase_crown",
+      "resources": {"food": 65, "metal": 55},
+      "seconds": 30,
+      "hp": 137,
+      "speed": 8.1,
+      "armor": {"Hack": 7, "Pierce": 5, "Crush": 15},
+      "attack": {"type": "Melee", "damage": {"Hack": 16}, "range": 3, "windup_ms": 420, "reload_ms": 1000}
+    }
+  }
+}

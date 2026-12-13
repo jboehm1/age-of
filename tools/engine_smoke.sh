@@ -13,7 +13,8 @@ chown game:game /evidence
 case "${1:-capture}" in
   capture) script=capture_match.sh ;;
   playtest) script=multiplayer_smoke.sh ;;
+  progression|combat) script=run_gameplay.sh ;;
   *) echo "Invalid smoke mode"; exit 2 ;;
 esac
 trap 'chmod -R a+rX /evidence' EXIT
-runuser -u game -- env HOME=/home/game XDG_DATA_HOME=/home/game/.local/share XDG_CONFIG_HOME=/home/game/.config XDG_CACHE_HOME=/home/game/.cache LIBGL_ALWAYS_SOFTWARE=1 bash "/src/tools/$script"
+runuser -u game -- env HOME=/home/game XDG_DATA_HOME=/home/game/.local/share XDG_CONFIG_HOME=/home/game/.config XDG_CACHE_HOME=/home/game/.cache LIBGL_ALWAYS_SOFTWARE=1 bash "/src/tools/$script" "${1:-capture}"

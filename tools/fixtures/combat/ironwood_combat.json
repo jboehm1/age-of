@@ -1,0 +1,8 @@
+{
+  "settings": {
+    "Name": "Ironwood Combat Trials",
+    "Script": "ironwood_combat.js",
+    "Description": "Three fixed combat lanes and a barracks for engine acceptance testing.",
+    "CircularMap": false
+  }
+}

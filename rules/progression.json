@@ -1,0 +1,103 @@
+{
+  "ages": [
+    {
+      "id": "village",
+      "name": "Hearth Age",
+      "icon": "village_phase.png"
+    },
+    {
+      "id": "town",
+      "name": "Charter Age",
+      "icon": "town_phase.png",
+      "cost": {"food": 500},
+      "seconds": 130,
+      "buildings": {"House": 1, "Storehouse": 1},
+      "unlocks": "Unlocks the range, stable, market, forge, and new research."
+    },
+    {
+      "id": "city",
+      "name": "Citadel Age",
+      "icon": "city_phase.png",
+      "cost": {"food": 800, "metal": 200},
+      "seconds": 160,
+      "buildings": {"Market": 1, "Forge": 1},
+      "unlocks": "Unlocks the fortress, arsenal, and new research."
+    },
+    {
+      "id": "crown",
+      "name": "Crown Age",
+      "icon": "imperial_phase.png",
+      "cost": {"food": 1000, "metal": 800},
+      "seconds": 190,
+      "buildings": {"Fortress": 1, "Temple": 1},
+      "unlocks": "Unlocks the Wonder and Carters' Guild."
+    }
+  ],
+  "building_ages": {
+    "range": "town",
+    "stable": "town",
+    "wonder": "crown"
+  },
+  "technologies": {
+    "timberline_survey": {
+      "producer": "civil_centre",
+      "genericName": "Timberline Survey",
+      "description": "Set out foundations before the builders arrive.",
+      "requirements": {"tech": "phase_village"},
+      "requirementsTooltip": "Available in Hearth Age.",
+      "cost": {"food": 50, "wood": 25},
+      "researchTime": 30,
+      "icon": "cartography.png",
+      "tooltip": "Civilians build 10% faster.",
+      "affects": ["Civilian"],
+      "modifications": [{"value": "Builder/Rate", "multiply": 1.1}]
+    },
+    "sawyers_compact": {
+      "producer": "storehouse",
+      "genericName": "Sawyers' Compact",
+      "description": "Organize sawyers into crews working adjacent stands of timber.",
+      "requirements": {"tech": "phase_town"},
+      "requirementsTooltip": "Requires Charter Age.",
+      "cost": {"wood": 75, "metal": 50},
+      "researchTime": 45,
+      "icon": "wood_axe_02.png",
+      "tooltip": "Civilians gather wood from trees 15% faster.",
+      "affects": ["Civilian"],
+      "modifications": [{"value": "ResourceGatherer/Rates/wood.tree", "multiply": 1.15}]
+    },
+    "quarry_galleries": {
+      "producer": "storehouse",
+      "genericName": "Quarry Galleries",
+      "description": "Cut galleries into rock faces for organized extraction.",
+      "requirements": {"tech": "phase_city"},
+      "requirementsTooltip": "Requires Citadel Age.",
+      "cost": {"wood": 120, "metal": 100},
+      "researchTime": 60,
+      "icon": "mining_pickax.png",
+      "tooltip": "Civilians gather stone and ore 20% faster.",
+      "affects": ["Civilian"],
+      "modifications": [
+        {"value": "ResourceGatherer/Rates/stone.rock", "multiply": 1.2},
+        {"value": "ResourceGatherer/Rates/metal.ore", "multiply": 1.2}
+      ]
+    },
+    "carters_guild": {
+      "producer": "storehouse",
+      "genericName": "Carters' Guild",
+      "description": "Share durable handcarts across the settlement.",
+      "requirements": {"tech": "phase_crown"},
+      "requirementsTooltip": "Requires Crown Age.",
+      "cost": {"wood": 200, "metal": 150},
+      "researchTime": 80,
+      "icon": "handcart_empty.png",
+      "tooltip": "Civilians can carry 4 more units of each resource.",
+      "affects": ["Civilian"],
+      "modifications": [
+        {"value": "ResourceGatherer/Capacities/food", "add": 4},
+        {"value": "ResourceGatherer/Capacities/wood", "add": 4},
+        {"value": "ResourceGatherer/Capacities/stone", "add": 4},
+        {"value": "ResourceGatherer/Capacities/metal", "add": 4}
+      ]
+    }
+  }
+}

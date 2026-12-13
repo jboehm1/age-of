@@ -9,7 +9,11 @@ cp "$public/mod.json" /evidence/upstream-mod.json
 # Build from installed data, then run the same packaged files players receive.
 staging=$(mktemp -d)
 trap 'rm -rf "$staging"' EXIT
-python3 tools/build_mod.py --public "$public" --output "$staging/ironwood" 2>&1 | tee /evidence/generator.log
+build_args=(--public "$public" --output "$staging/ironwood")
+if [[ -n ${IRONWOOD_MEDIEVAL_ART:-} ]]; then
+  build_args+=(--medieval-art "$IRONWOOD_MEDIEVAL_ART")
+fi
+python3 tools/build_mod.py "${build_args[@]}" 2>&1 | tee /evidence/generator.log
 cp "$staging/ironwood/ironwood-build.json" /evidence/
 commit=$(cat /evidence/git-commit.txt)
 python3 tools/package_mod.py --mod "$staging/ironwood" \
@@ -22,7 +26,7 @@ export SDL_AUDIODRIVER=dummy
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX' bash -c '
 set -euo pipefail
 glxinfo -B > /evidence/glx.txt 2>&1 || true
-/usr/games/0ad -mod=mod -mod=public -mod=ironwood -autostart=random/alpine_lakes -autostart-seed=42 -autostart-aiseed=42 -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-ai=2:petra -autostart-size=192 -nosound -xres=1280 -yres=720 > /evidence/engine.log 2>&1 &
+/usr/games/0ad -mod=mod -mod=public -mod=ironwood -autostart=random/alpine_lakes -autostart-seed=42 -autostart-aiseed=42 -autostart-biome=alpine/late_spring -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-ai=2:petra -autostart-size=192 -nosound -xres=1280 -yres=720 > /evidence/engine.log 2>&1 &
 pid=$!
 cleanup() {
   kill "$pid" 2>/dev/null || true

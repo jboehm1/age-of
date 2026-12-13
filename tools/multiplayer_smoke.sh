@@ -65,7 +65,7 @@ launch() {
   pids+=("$!")
 }
 launch host :91 -autostart=random/alpine_lakes -autostart-host -autostart-host-players=2 \
-  -autostart-playername=IronwoodHost -autostart-seed=42 -autostart-aiseed=42 \
+  -autostart-playername=IronwoodHost -autostart-seed=42 -autostart-aiseed=42 -autostart-biome=alpine/late_spring \
   -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-size=192
 sleep 12
 launch guest :92 -autostart-client=127.0.0.1 -autostart-playername=IronwoodGuest
@@ -94,8 +94,10 @@ DISPLAY=:92 import -window root /evidence/guest-opening.png
 check() {
   local ok=0
   python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json || ok=1
-  python3 tools/check_runtime.py --full-economy /evidence/host-engine.log > /evidence/runtime.json || ok=1
-  python3 tools/check_construction.py /evidence/guest-engine.log > /evidence/construction.json || ok=1
+  # Player slots can be assigned independently of the host and guest processes.
+  cat /evidence/host-engine.log /evidence/guest-engine.log > /evidence/players-engine.log
+  python3 tools/check_runtime.py --full-economy /evidence/players-engine.log > /evidence/runtime.json || ok=1
+  python3 tools/check_construction.py /evidence/players-engine.log > /evidence/construction.json || ok=1
   return "$ok"
 }
 for attempt in $(seq 1 240); do
