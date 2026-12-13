@@ -16,4 +16,5 @@ Original medieval RTS inspired by classic Age of Empires II gameplay; Windows/ma
 
 Baseline: Age of Empires II: Definitive Edition standard Random Map, generic civilization, pinned build still to be selected; the 1999 release is historical reference only. Classic mode 1.7x and Enhanced mode 2.0x (17.65% faster), pending baseline measurement. No original Microsoft assets or data dumps in this public repo. Existing experimental browser alphas are not the chosen production engine.
 
-Status: design / research, no playable build or verified screenshots in this repository yet.
+## Development status
+First experimental Pyrogenesis slice: [setup and smoke checklist](docs/DEVELOPMENT.md), [spike evidence and limitations](docs/SPIKE_RESULTS.md), [rules](rules/first_slice.json). Run `python -m unittest discover -s tests -v`. The generator tests pass on synthetic fixtures; actual engine loading, native gameplay, multiplayer and screenshots remain unverified. Engine selection is conditional, not final.
