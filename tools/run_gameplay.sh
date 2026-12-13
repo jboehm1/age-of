@@ -93,7 +93,14 @@ run_checks() {
   done
   return "$ok"
 }
-for attempt in $(seq 1 500); do
+# Progression completes three long research queues and construction before the cap test.
+# Give slow software-rendered CI enough wall time to observe the final cancellation.
+# Do not change simulation timing, assertions, or the combat fixture budget.
+attempts=500
+if [ "$mode" = progression ]; then
+  attempts=750
+fi
+for attempt in $(seq 1 "$attempts"); do
   kill -0 "$game_pid" || break
   for stage in "${stages[@]}"; do
     if [ ! -f "/evidence/$stage.png" ] && grep -Fq "\"stage\":\"$stage\"" /evidence/engine.log; then
