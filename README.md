@@ -18,3 +18,6 @@ Baseline: Age of Empires II: Definitive Edition standard Random Map, generic civ
 
 ## Development status
 First experimental Pyrogenesis slice: [setup and smoke checklist](docs/DEVELOPMENT.md), [spike evidence and limitations](docs/SPIKE_RESULTS.md), [rules](rules/first_slice.json). Run `python -m unittest discover -s tests -v`. The generator tests pass on synthetic fixtures; actual engine loading, native gameplay, multiplayer and screenshots remain unverified. Engine selection is conditional, not final.
+
+## Installation and visual direction
+See [distribution and browser options](docs/DISTRIBUTION.md) and [classic visual design requirements](docs/ART_UX.md). Current implementation uses the native 0 A.D. engine; browser play of Ironwood is not yet available.
