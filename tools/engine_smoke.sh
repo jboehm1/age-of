@@ -15,4 +15,5 @@ case "${1:-capture}" in
   playtest) script=multiplayer_smoke.sh ;;
   *) echo "Invalid smoke mode"; exit 2 ;;
 esac
+trap 'chmod -R a+rX /evidence' EXIT
 runuser -u game -- env HOME=/home/game XDG_DATA_HOME=/home/game/.local/share XDG_CONFIG_HOME=/home/game/.config XDG_CACHE_HOME=/home/game/.cache LIBGL_ALWAYS_SOFTWARE=1 bash "/src/tools/$script"
