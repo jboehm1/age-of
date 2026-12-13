@@ -10,3 +10,6 @@ Read root STATUS.md first; follow its active branch/PR rather than assuming main
 
 ## Owner priorities: lightweight access and classic visuals
 Read docs/DISTRIBUTION.md and the classic simplicity clarification in docs/ART_UX.md. Preserve a simple AoE II-style view/HUD; no flashy cinematic redesign. Treat browser access as a candidate, not an implemented feature; reuse existing ports, measure local cache/disk use, validate real multiplayer. Keep native route working. Do not deploy paid hosting without approval.
+
+## Latest owner clarification
+Do not force a 2D renderer or replace existing 3D assets merely for visual simplicity. Prefer computational efficiency and classic readability. Preserve a single underlying simulation for native and potential browser clients; investigate existing multiplayer services/ports, verify mod compatibility and licensing before reuse, and measure performance and disk/cache usage. No claims of browser multiplayer before an actual two-client test.
