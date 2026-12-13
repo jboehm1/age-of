@@ -57,7 +57,7 @@
             function sample() {
                 try { snapshot("sample"); }
                 catch (e) { warn("IRONWOOD_CI error " + e); }
-                if (++samples < 30)
+                if (++samples < 100)
                     setTimeout(sample, 5000);
             }
             setTimeout(sample, 5000);
