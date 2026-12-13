@@ -13,3 +13,6 @@ Read docs/DISTRIBUTION.md and the classic simplicity clarification in docs/ART_U
 
 ## Latest owner clarification
 Do not force a 2D renderer or replace existing 3D assets merely for visual simplicity. Prefer computational efficiency and classic readability. Preserve a single underlying simulation for native and potential browser clients; investigate existing multiplayer services/ports, verify mod compatibility and licensing before reuse, and measure performance and disk/cache usage. No claims of browser multiplayer before an actual two-client test.
+
+## Owner release threshold
+Read docs/RELEASE_GATES.md. Owner wants a genuine near-complete game (at least 90% of weighted acceptance gates) before a completion report. Prioritize implementation and real acceptance evidence, not progress announcements. Do not claim 90% from synthetic tests, upstream feature lists or partially implemented mechanics; mandatory gates must also pass. Record blockers honestly in STATUS.md. Do not imply work continues asynchronously if it does not.
