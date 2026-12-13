@@ -1,0 +1,31 @@
+name: Real multiplayer playtest
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/pyrogenesis-first-slice]
+    paths:
+      - '.github/workflows/engine-playtest.yml'
+      - 'tools/multiplayer_smoke.sh'
+      - 'tools/check_playtest.py'
+permissions:
+  contents: read
+jobs:
+  two-clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run two real R28 clients and issue player orders
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/git-commit.txt
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" debian:13 bash /src/tools/engine_smoke.sh playtest 2>&1 | tee evidence/provision.log
+      - name: Upload raw evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-playtest-evidence
+          path: evidence/
+          retention-days: 30
