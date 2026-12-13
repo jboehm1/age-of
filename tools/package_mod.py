@@ -51,6 +51,11 @@ def package(mod, output, notice, commit):
     files["PLAY.txt"] = instructions.encode()
     files["0ad-data-copyright.txt"] = notice.read_bytes()
 
+    # Pyrogenesis installs .pyromod archives with mod.json at the archive root.
+    # Keep the manual ZIP option for users with existing installations.
+    if output.suffix == ".pyromod":
+        files = {name.removeprefix("ironwood/"): data for name, data in files.items()}
+
     # ZIP records use a fixed timestamp and file mode across checkouts.
     with zipfile.ZipFile(output, "x") as archive:
         for name, data in sorted(files.items()):
