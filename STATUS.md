@@ -29,3 +29,6 @@ Local chat container lacks the engine and cannot resolve public download hosts. 
 
 ## Maintenance
 After every meaningful iteration update this file (date, branch/PR, commit, tests actually executed, evidence URLs, open blockers and next action). If main and active branch diverge, active branch is authoritative for implementation; reconcile STATUS.md when merging. Never use speculative percentages or mark gameplay validated on generator/CI syntax tests alone. No private/proprietary files or generated upstream overlay in git.
+
+## Owner clarification (2026-12-13)
+Low-disk Mac installation and browser access are important; native route requires upstream 0 A.D. (~4 GB official requirement) and small local mod. Browser candidates documented in docs/DISTRIBUTION.md, not integrated or tested. Classic, simple AoE II-style art/camera/HUD is mandatory (docs/ART_UX.md); current ancient 0 A.D. visual assets remain placeholders. No interactive browser Ironwood deployment or native Mac gameplay verified.
