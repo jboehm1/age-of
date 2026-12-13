@@ -23,3 +23,12 @@ Install for local testing: copy the entire generated ironwood folder into the us
 - To disable, deactivate Ironwood in mod selection and restart. Source game installation is not changed.
 
 Next: validate actual R28, add automated engine smoke and four-age design after engine gate. See SPIKE_RESULTS.md and ROADMAP.md.
+
+## Cloud engine and screenshots
+See [successful run 49109211603](https://github.com/jboehm1/age-of/actions/runs/49109211603) and its [evidence ZIP](https://github.com/jboehm1/age-of/actions/runs/49109211603/artifacts/16674805217). On Linux with Docker, reproduce from the repository root:
+
+    mkdir -p evidence
+    git rev-parse HEAD > evidence/git-commit.txt
+    docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" debian:13 bash /src/tools/engine_smoke.sh
+
+The screenshot workflow is triggered by relevant pushes on the active branch. It downloads upstream Debian packages; no game data is committed. Download the run's engine-screenshot-evidence ZIP and run python tools/check_evidence.py <artifact.zip>. Visual inspection is still mandatory. Art is upstream 0 A.D.; screenshots certify a running match, not finished visual/gameplay parity. See STATUS.md for current evidence.
