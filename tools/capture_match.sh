@@ -19,13 +19,30 @@ commit=$(cat /evidence/git-commit.txt)
 python3 tools/package_mod.py --mod "$staging/ironwood" \
   --output "$staging/ironwood-r28-playtest.zip" \
   --notice /usr/share/doc/0ad-data/copyright --commit "$commit"
-python3 -m zipfile -e "$staging/ironwood-r28-playtest.zip" "$staging/installed"
-mkdir -p "$XDG_DATA_HOME/0ad/mods"
-mv "$staging/installed/ironwood" "$XDG_DATA_HOME/0ad/mods/"
+python3 tools/package_mod.py --mod "$staging/ironwood" \
+  --output "$staging/ironwood.pyromod" \
+  --notice /usr/share/doc/0ad-data/copyright --commit "$commit"
+# Exercise the official installer, not a manually extracted substitute.
+export IRONWOOD_INSTALL_PACKAGE="$staging/ironwood.pyromod"
+export IRONWOOD_MOD_DIR="$XDG_DATA_HOME/0ad/mods/ironwood"
+test ! -e "$IRONWOOD_MOD_DIR"
 export SDL_AUDIODRIVER=dummy
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX' bash -c '
 set -euo pipefail
 glxinfo -B > /evidence/glx.txt 2>&1 || true
+/usr/games/0ad "$IRONWOOD_INSTALL_PACKAGE" -nosound -xres=1280 -yres=720 > /evidence/installer.log 2>&1 &
+installer=$!
+for n in $(seq 1 90); do
+  if test -s "$IRONWOOD_MOD_DIR/mod.json" && test -s "$IRONWOOD_MOD_DIR/ironwood.zip"; then
+    break
+  fi
+  kill -0 "$installer" 2>/dev/null || break
+  sleep 1
+done
+kill "$installer" 2>/dev/null || true
+wait "$installer" 2>/dev/null || true
+test -s "$IRONWOOD_MOD_DIR/mod.json" && test -s "$IRONWOOD_MOD_DIR/ironwood.zip" || { cat /evidence/installer.log; exit 1; }
+cmp "$IRONWOOD_INSTALL_PACKAGE" "$IRONWOOD_MOD_DIR/ironwood.zip"
 /usr/games/0ad -mod=mod -mod=public -mod=ironwood -autostart=random/alpine_lakes -autostart-seed=42 -autostart-aiseed=42 -autostart-biome=alpine/late_spring -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-ai=2:petra -autostart-size=192 -nosound -xres=1280 -yres=720 > /evidence/engine.log 2>&1 &
 pid=$!
 cleanup() {
@@ -50,4 +67,4 @@ while IFS= read -r replay; do
 done < /evidence/replay-paths.txt
 echo "Replay did not establish simulation progress"; exit 1
 '
-cp "$staging/ironwood-r28-playtest.zip" /evidence/
+cp "$staging/ironwood-r28-playtest.zip" "$staging/ironwood.pyromod" /evidence/
