@@ -29,6 +29,18 @@ class PackageTest(unittest.TestCase):
                 self.assertEqual(archive.read("0ad-data-copyright.txt"), b"upstream notice")
                 self.assertIn(b"0.28.0", archive.read("PLAY.txt"))
 
+            native = root / "ironwood.pyromod"
+            package(mod, native, notice, "a" * 40)
+            with zipfile.ZipFile(native) as archive:
+                self.assertEqual(archive.read("mod.json"), metadata)
+                self.assertEqual(json.loads(archive.read("ironwood-build.json")), manifest)
+                self.assertEqual(archive.read("0ad-data-copyright.txt"), b"upstream notice")
+                self.assertNotIn("ironwood/mod.json", archive.namelist())
+                self.assertIsNone(archive.testzip())
+            duplicate = root / "duplicate.pyromod"
+            package(mod, duplicate, notice, "a" * 40)
+            self.assertEqual(native.read_bytes(), duplicate.read_bytes())
+
             (mod / "mod.json").write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "differs from the build manifest"):
                 package(mod, root / "invalid.zip", notice, "a" * 40)
