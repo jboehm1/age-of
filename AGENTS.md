@@ -16,3 +16,6 @@ Do not force a 2D renderer or replace existing 3D assets merely for visual simpl
 
 ## Owner release threshold
 Read docs/RELEASE_GATES.md. Owner wants a genuine near-complete game (at least 90% of weighted acceptance gates) before a completion report. Prioritize implementation and real acceptance evidence, not progress announcements. Do not claim 90% from synthetic tests, upstream feature lists or partially implemented mechanics; mandatory gates must also pass. Record blockers honestly in STATUS.md. Do not imply work continues asynchronously if it does not.
+
+## Reproduce the actual development environment
+Before touching engine code, read docs/ENVIRONMENT.md. It contains exact Docker commands, tested engine version and package paths, CI workflows, artifact retrieval, code boundaries, observed failures and next implementation actions. Use the existing implementation branch; do not rebuild the engine or depend on a previous assistant's local sandbox. Check the latest Actions conclusion and update STATUS.md before making acceptance claims.
