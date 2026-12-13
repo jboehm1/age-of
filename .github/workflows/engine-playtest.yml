@@ -7,6 +7,9 @@ on:
       - '.github/workflows/engine-playtest.yml'
       - 'tools/multiplayer_smoke.sh'
       - 'tools/check_playtest.py'
+      - 'tools/ci_session.js'
+      - 'tools/check_runtime.py'
+      - 'tools/engine_smoke.sh'
 permissions:
   contents: read
 jobs:
