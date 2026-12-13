@@ -14,7 +14,10 @@ Active implementation: [feat/pyrogenesis-first-slice](https://github.com/jboehm1
 | Actual engine + screenshot execution | PASS: mod loaded, seeded match advanced to turn 269, three raw frames inspected | [run 49109211603](https://github.com/jboehm1/age-of/actions/runs/49109211603) |
 | Three additional evidence-check tests (9 Python tests total) | PASS locally and cross-platform CI | [CI run 49109333211](https://github.com/jboehm1/age-of/actions/runs/49109333211) |
 | Native gameplay Mac/Windows | NOT RUN | no evidence |
-| Online multiplayer | NOT RUN | no evidence |
+| Actual two-client loopback playtest | RUNNING at time of update; no pass claimed | [run 49118705324](https://github.com/jboehm1/age-of/actions/runs/49118705324) |
+| Public internet / browser multiplayer | NOT RUN | no evidence |
+| Native install/launch helper | Implemented; synthetic launcher tests passed | [PLAY.md](https://github.com/jboehm1/age-of/blob/feat/pyrogenesis-first-slice/docs/PLAY.md) |
+| All Python regression tests | 19 passed on Linux, Windows and macOS | [CI run 49118806077](https://github.com/jboehm1/age-of/actions/runs/49118806077) |
 | Medieval art, four ages, full economy/combat | NOT IMPLEMENTED in selected engine | M1 onward |
 | Real screenshots of current branch | PASS: 3 x 1280x720 from actual idle opening | [download evidence](https://github.com/jboehm1/age-of/actions/runs/49109211603/artifacts/16674805217) (expires 2026-12-27) |
 
@@ -22,9 +25,9 @@ Active implementation: [feat/pyrogenesis-first-slice](https://github.com/jboehm1
 Local chat container lacks the engine and cannot resolve public download hosts. The active branch now contains tools/engine_smoke.sh, tools/capture_match.sh and .github/workflows/engine-screenshot.yml. The GitHub runner uses Debian trixie backports (0.28.0), software GL + Xvfb, a real seeded random map, and stores raw PNG frames, package versions, generator hashes, game logs and replay evidence. Run 1 installed R28 and generated the four expected mod files from real data. The game executable was not on PATH; /usr/games/0ad is now explicit (commit ad1464610b1507b86a9cc2bd4e3fef449fe97ecd). Run 2 succeeded, with replay explicitly recording Ironwood 0.1.0 and engine 0.28.0, match ID D601658DF26ECA62, max turn 269, map Alpine Lakes seed 42. Visual inspection confirms intended opening of 3 workers + cavalry + civic centre; HUD population 4/20 (300). No actual player orders were tested. Stock 300 each, cap 300, speed 1 and ancient art/UI are upstream defaults, not final target. This job is not a visual correctness test by itself. A screenshot of an error or menu is diagnostic, not gameplay proof. See actual run conclusion and inspect images; never claim it succeeded just because the workflow was committed.
 
 ## Next actions (in order)
-1. Run 2 inspected and structural gate passed. Next implement repeatable interactive or engine-instrumented smoke tests (select worker and verify HP/cost, order gathering and deposit, train a villager); capture screenshots of actual actions. Collect R28 logs from ~/.local/state/0ad/log as well as stdout. Keep exact commit, artifact and test results.
+1. Inspect [real two-client playtest run](https://github.com/jboehm1/age-of/actions/runs/49118705324) at commit 8c41a33510c873b14a7ce5435d0b320434bc41d0. Two isolated graphical clients, deterministic map, host input and replay comparison are implemented. Verify actual result and screenshots; diagnose failure before calling loopback multiplayer verified. Recorded orders do not prove successful completion. Collect R28 logs and preserve exact commit/evidence links.
 2. Validate effective worker stats and gathering in live engine (T01/T02); opening roster observed but not exhaustive. Do not implement unrelated features before this gate.
-3. Prove two real clients and native Mac/Windows. Record screenshot and replay metadata. Decide engine with scorecard after evidence; no original AoE data unless user chooses CD route.
+3. Finish loopback playtest and prove actual networked native Mac/Windows clients. Record screenshot and replay metadata. Decide engine with scorecard after evidence; no original AoE data unless user chooses CD route.
 4. Proceed with four ages, building prerequisites, economy, combat and medieval visuals in small PRs, per roadmap.
 
 ## Maintenance
@@ -35,3 +38,9 @@ Low-disk Mac installation and browser access are important; native route require
 
 ## Updated owner direction
 Richer 0 A.D. graphics acceptable if performance remains good; preserve readable classic RTS presentation. Independent online game is the goal. Native private match remains the first validation gate, then browser multiplayer feasibility using existing ports/Specula-style server-side simulation. Specula public demo supports vanilla R28 only, no mods; no browser Ironwood deployment or multiplayer test yet. See DISTRIBUTION.md. No paid hosting authorized.
+
+## Latest implementation — 2026-12-13
+- tools/play.py installs the generated mod safely and supports menu, solo, host and join. Explicit upstream paths required; no overwrite of a differing existing mod. Actual native launch from the helper is not yet verified.
+- tools/multiplayer_smoke.sh launches separate engine processes/X displays and issues real mouse/keyboard commands; tools/check_playtest.py compares match identity, mod, map, completed common commands, gather and worker-train orders. Synthetic positive/negative cases pass; actual run must still be inspected.
+- 19 total Python tests confirmed in CI on Linux/macOS/Windows, including 5 replay-checker and 5 installer/launcher tests. [CI evidence](https://github.com/jboehm1/age-of/actions/runs/49118806077). This is not a full gameplay test count.
+- User-facing instructions: [PLAY.md](https://github.com/jboehm1/age-of/blob/feat/pyrogenesis-first-slice/docs/PLAY.md). Full release is not complete; four ages, medieval conversion, complete balance and browser play are still open.
