@@ -32,3 +32,6 @@ After every meaningful iteration update this file (date, branch/PR, commit, test
 
 ## Owner clarification (2026-12-13)
 Low-disk Mac installation and browser access are important; native route requires upstream 0 A.D. (~4 GB official requirement) and small local mod. Browser candidates documented in docs/DISTRIBUTION.md, not integrated or tested. Classic, simple AoE II-style art/camera/HUD is mandatory (docs/ART_UX.md); current ancient 0 A.D. visual assets remain placeholders. No interactive browser Ironwood deployment or native Mac gameplay verified.
+
+## Updated owner direction
+Richer 0 A.D. graphics acceptable if performance remains good; preserve readable classic RTS presentation. Independent online game is the goal. Native private match remains the first validation gate, then browser multiplayer feasibility using existing ports/Specula-style server-side simulation. Specula public demo supports vanilla R28 only, no mods; no browser Ironwood deployment or multiplayer test yet. See DISTRIBUTION.md. No paid hosting authorized.
