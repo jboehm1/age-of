@@ -1,0 +1,32 @@
+name: Real engine screenshots
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/pyrogenesis-first-slice]
+    paths:
+      - '.github/workflows/engine-screenshot.yml'
+      - 'tools/capture_match.sh'
+      - 'tools/engine_smoke.sh'
+      - 'tools/build_mod.py'
+      - 'rules/first_slice.json'
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run actual 0 A.D. 0.28.0 with virtual display
+        run: |
+          mkdir -p evidence
+          printf '%s\n' "$GITHUB_SHA" > evidence/git-commit.txt
+          docker run --rm -v "$PWD:/src:ro" -v "$PWD/evidence:/evidence" debian:13 bash /src/tools/engine_smoke.sh 2>&1 | tee evidence/provision.log
+        shell: bash
+      - name: Upload screenshots and logs even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: engine-screenshot-evidence
+          path: evidence/
+          retention-days: 14
