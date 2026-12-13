@@ -13,7 +13,7 @@ export SDL_AUDIODRIVER=dummy
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX' bash -c '
 set -euo pipefail
 glxinfo -B > /evidence/glx.txt 2>&1 || true
-0ad -mod=mod -mod=public -mod=ironwood -autostart=random/alpine_lakes -autostart-seed=42 -autostart-aiseed=42 -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-ai=2:petra -autostart-size=192 -nosound -xres=1280 -yres=720 > /evidence/engine.log 2>&1 &
+/usr/games/0ad -mod=mod -mod=public -mod=ironwood -autostart=random/alpine_lakes -autostart-seed=42 -autostart-aiseed=42 -autostart-players=2 -autostart-civ=1:gaul -autostart-civ=2:gaul -autostart-ai=2:petra -autostart-size=192 -nosound -xres=1280 -yres=720 > /evidence/engine.log 2>&1 &
 pid=$!
 cleanup() {
   kill "$pid" 2>/dev/null || true
@@ -24,7 +24,7 @@ cleanup() {
 trap cleanup EXIT
 for n in 1 2 3; do
   sleep 25
-  kill -0 "$pid" || { echo "Engine exited before capture"; exit 1; }
+  kill -0 "$pid" || { echo "Engine exited before capture"; cat /evidence/engine.log; exit 1; }
   import -window root "/evidence/frame-$n.png"
 done
 find "$HOME/.local/share/0ad" -name commands.txt -print > /evidence/replay-paths.txt
