@@ -88,11 +88,12 @@ fi
 # coordinates; the raw frames still come from the real running renderer.
 DISPLAY=:91 import -window root /evidence/host-opening.png
 DISPLAY=:92 import -window root /evidence/guest-opening.png
-# Wait for 130 completed turns after the order, bounded to avoid a stuck job.
-for attempt in $(seq 1 100); do
+# Wait for both replay and observed runtime gates. Worker spawn alone is not enough:
+# a 10-unit load at 0.39 wood/s requires 25.6 simulation seconds plus travel.
+for attempt in $(seq 1 240); do
   cp "$h" /evidence/host-replay.txt
   cp "$g" /evidence/guest-replay.txt
-  if python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json 2>/dev/null && grep -q '"workers":4' /evidence/host-engine.log; then
+  if python3 tools/check_playtest.py /evidence/host-replay.txt /evidence/guest-replay.txt > /evidence/playtest.json 2>/dev/null && python3 tools/check_runtime.py /evidence/host-engine.log > /evidence/runtime.json 2>/dev/null; then
     break
   fi
   sleep 2
