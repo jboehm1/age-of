@@ -10,6 +10,8 @@ on:
       - 'tools/ci_session.js'
       - 'tools/check_runtime.py'
       - 'tools/engine_smoke.sh'
+      - 'tools/build_mod.py'
+      - 'rules/**'
 permissions:
   contents: read
 jobs:

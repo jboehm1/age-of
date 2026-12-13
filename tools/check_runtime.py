@@ -30,16 +30,35 @@ def inspect(text):
               "before": before, "latest": samples[-1] if samples else None}
     result["runtime_gate"] = (all(result[k] for k in ("initial_roster", "initial_worker_hp",
                             "worker_spawned", "wood_deposited", "food_spent")) and not errors)
+    other_start = next((r for r in rows if r.get("stage") == "before-other-resources"), None)
+    stocks = {"wood": before["wood"]} if before and "wood" in before else {}
+    if other_start:
+        stocks.update({key: other_start[key] for key in ("food", "stone", "metal")})
+    result["resources"] = {}
+    for key in ("wood", "food", "stone", "metal"):
+        eligible = samples if key == "wood" else [
+            r for r in samples if other_start and r["time"] > other_start["time"]
+        ]
+        load = next(({"time": r["time"], **load} for r in eligible
+                     for load in r.get("carrying", [])
+                     if load["type"] == key and 0 < load["amount"] <= load["max"] == 10), None)
+        deposit = next(({"time": r["time"], "stock": r[key]} for r in eligible
+                        if key in stocks and key in r and r[key] > stocks[key] and
+                        load and r["time"] > load["time"]), None)
+        result["resources"][key] = {"start_stock": stocks.get(key), "carried": load, "deposited": deposit}
+    result["four_resource_gate"] = result["runtime_gate"] and all(
+        e["deposited"] for e in result["resources"].values())
     return result
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("log", type=Path)
+    parser.add_argument("--full-economy", action="store_true", help="Require observed carry and deposit for all four stocks")
     args = parser.parse_args()
     result = inspect(args.log.read_text(encoding="utf-8", errors="replace"))
     print(json.dumps(result, indent=2))
-    raise SystemExit(0 if result["runtime_gate"] else 1)
+    raise SystemExit(0 if result["four_resource_gate" if args.full_economy else "runtime_gate"] else 1)
 
 
 if __name__ == "__main__":

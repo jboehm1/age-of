@@ -1,8 +1,16 @@
 # Play the experimental native mod
 
-This is a running engine prototype, NOT the finished independent medieval RTS. Requires the official 0 A.D. 0.28.0 game and Python 3.10+. No Age of Empires CD needed. Install upstream from https://play0ad.com/download/ . No proprietary AoE files are included. Browser play is not deployed.
+This development playtest requires 0 A.D. 0.28.0. Install the upstream game from [the official download page](https://play0ad.com/download/). Building from source also requires Python 3.10+.
 
-## Obtain the implementation
+## Install the downloadable playtest
+
+1. Open a successful [Real engine screenshots run](https://github.com/jboehm1/age-of/actions/workflows/engine-screenshot.yml) on the implementation branch and download the `ironwood-r28-playtest` artifact.
+2. Open the artifact and extract its inner `ironwood-r28-playtest.zip`. Follow `PLAY.txt` to place the `ironwood` folder in your 0 A.D. mods directory and enable it.
+3. Use the same artifact on both computers for a private match. The artifact includes the generated build manifest and upstream copyright notice.
+
+The workflow runs the extracted overlay on Linux. See [STATUS.md](../STATUS.md) for native platform evidence and the latest verified run.
+
+## Obtain the source implementation
     git clone -b feat/pyrogenesis-first-slice https://github.com/jboehm1/age-of.git
     cd age-of
 

@@ -6,9 +6,18 @@ cd /src
 public=/usr/share/games/0ad/mods/public
 test -f "$public/mod.json"
 cp "$public/mod.json" /evidence/upstream-mod.json
-# Build the actual mod using installed data. Capture failures separately.
-python3 tools/build_mod.py --public "$public" --output "$XDG_DATA_HOME/0ad/mods/ironwood" 2>&1 | tee /evidence/generator.log
-cp "$XDG_DATA_HOME/0ad/mods/ironwood/ironwood-build.json" /evidence/
+# Build from installed data, then run the same packaged files players receive.
+staging=$(mktemp -d)
+trap 'rm -rf "$staging"' EXIT
+python3 tools/build_mod.py --public "$public" --output "$staging/ironwood" 2>&1 | tee /evidence/generator.log
+cp "$staging/ironwood/ironwood-build.json" /evidence/
+commit=$(cat /evidence/git-commit.txt)
+python3 tools/package_mod.py --mod "$staging/ironwood" \
+  --output "$staging/ironwood-r28-playtest.zip" \
+  --notice /usr/share/doc/0ad-data/copyright --commit "$commit"
+python3 -m zipfile -e "$staging/ironwood-r28-playtest.zip" "$staging/installed"
+mkdir -p "$XDG_DATA_HOME/0ad/mods"
+mv "$staging/installed/ironwood" "$XDG_DATA_HOME/0ad/mods/"
 export SDL_AUDIODRIVER=dummy
 xvfb-run -a -s '-screen 0 1280x720x24 +extension GLX' bash -c '
 set -euo pipefail
@@ -37,3 +46,4 @@ while IFS= read -r replay; do
 done < /evidence/replay-paths.txt
 echo "Replay did not establish simulation progress"; exit 1
 '
+cp "$staging/ironwood-r28-playtest.zip" /evidence/
